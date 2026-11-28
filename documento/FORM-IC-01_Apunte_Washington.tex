@@ -1,0 +1,106 @@
+% =====================================================================
+% FORM-IC-01 — Investigación individual (Aplicaciones Distribuidas)
+% Arquitecturas distribuidas en la industria: microservicios en Netflix
+%
+% Compilar desde la carpeta documento/, en este orden:
+%   pdflatex FORM-IC-01_Apunte_Washington.tex
+%   biber FORM-IC-01_Apunte_Washington
+%   pdflatex FORM-IC-01_Apunte_Washington.tex
+%   pdflatex FORM-IC-01_Apunte_Washington.tex
+% =====================================================================
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[american,spanish,es-tabla,es-nodecimaldot,es-noquoting]{babel}
+\usepackage{lmodern}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{graphicx}
+\graphicspath{{../capturas/}}
+% Títulos compactos para que el análisis quepa en una página
+\usepackage{titlesec}
+\titleformat{\section}{\normalsize\bfseries}{\thesection.}{0.5em}{}
+\titlespacing*{\section}{0pt}{1.5ex plus .3ex}{0.5ex}
+\titleformat{\subsection}{\normalsize\bfseries}{\thesubsection.}{0.5em}{}
+\titlespacing*{\subsection}{0pt}{1.2ex plus .3ex}{0.5ex}
+\usepackage{csquotes}
+% Estilo IEEE (biblatex-ieee v1.4g incluido en esta carpeta: ieee.bbx, ieee.cbx)
+\usepackage[backend=biber,style=ieee,autolang=other,maxcitenames=6]{biblatex}
+\addbibresource{referencias.bib}
+\renewcommand*{\bibfont}{\small}
+% Evita cortar un DOI justo después de un guion
+\setcounter{biburlbigbreakpenalty}{10000}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xurl}
+
+\begin{document}
+
+% ---------------------------------------------------------------------
+% CARÁTULA (no cuenta en la página del análisis)
+% ---------------------------------------------------------------------
+\begin{titlepage}
+  \centering
+  {\large\bfseries UNIVERSIDAD TÉCNICA ESTATAL DE QUEVEDO\par}
+  \vspace{0.3cm}
+  {\large Facultad de Ciencias de la Computación y Diseño Digital\par}
+  \vspace{0.2cm}
+  {\large Carrera de Software\par}
+  \vspace{1.5cm}
+  {\Large\bfseries Aplicaciones Distribuidas\par}
+  \vspace{0.4cm}
+  {\large FORM-IC-01 — Investigación individual:\par arquitecturas distribuidas en la industria\par}
+  \vspace{1.5cm}
+  {\LARGE\bfseries Arquitectura de microservicios en Netflix\par}
+  \vfill
+  \begin{tabular}{rl}
+    \textbf{Estudiante:} & Washington German Apunte Pazmiño \\
+    \textbf{Nivel y paralelo:} & Séptimo nivel, paralelo B \\
+    \textbf{Docente:} & Gleiston Guerrero Ulloa, PhD \\
+    \textbf{Fecha:} & 28 de noviembre de 2026 \\
+  \end{tabular}
+  \par\vspace{1cm}
+  \textbf{Repositorio:}\par
+  \url{https://github.com/Washinton-Apunte/FORM-IC-01-Netflix}
+\end{titlepage}
+
+% ---------------------------------------------------------------------
+% ANÁLISIS: máximo 1 página (sin contar la carátula ni las referencias)
+% ---------------------------------------------------------------------
+\section{Descripción del caso}
+% Qué empresa, qué sistema y a qué escala, con cifras citadas.
+
+\section{Por qué eligió microservicios y qué tenía antes}
+% La arquitectura que tenía antes y el motivo del cambio.
+
+\section{Beneficios obtenidos}
+% Con datos medibles cuando la fuente los da.
+
+\section{Desafíos y cómo los resolvió}
+% Cada desafío con la solución que aplicó Netflix.
+
+\section{Aplicación a nuestro PFC}
+% Qué tomaría de este caso para el PFC del equipo y qué no, y por qué.
+
+% ---------------------------------------------------------------------
+% REFERENCIAS
+% ---------------------------------------------------------------------
+\clearpage
+\printbibliography[title={Referencias},heading=bibintoc]
+
+% ---------------------------------------------------------------------
+% ANEXO: EVIDENCIAS DE AUTORÍA
+% ---------------------------------------------------------------------
+\section*{Anexo A. Evidencias de autoría}
+
+\subsection*{A.1. Captura de la fuente principal}
+% Captura del blog oficial de Netflix con mis subrayados o anotaciones.
+% Cuando la imagen esté en capturas/, se agrega aquí con \includegraphics.
+
+\subsection*{A.2. Ejemplo de un sistema que uso}
+% Un sistema que uso o conozco de primera mano y en el que reconozco
+% el mismo estilo (microservicios).
+
+\subsection*{A.3. Declaración de uso de inteligencia artificial}
+% Para qué usé la IA y cómo verifiqué el texto y las referencias.
+
+\end{document}
