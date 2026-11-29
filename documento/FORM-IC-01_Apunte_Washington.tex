@@ -65,21 +65,30 @@
 
 % ---------------------------------------------------------------------
 % ANÁLISIS: máximo 1 página (sin contar la carátula ni las referencias)
+% Presupuesto: unas 550 palabras (100 / 120 / 100 / 100 / 130).
+% Con 650 ya se pasa de la página.
+% Los bloques "NOTAS" son comentarios: no salen en el PDF. Escribe tu
+% párrafo debajo de cada bloque y borra el bloque cuando termines.
 % ---------------------------------------------------------------------
 \section{Descripción del caso}
 % Qué empresa, qué sistema y a qué escala, con cifras citadas.
+Netflix, servicio de video por \textit{streaming}, explicó en un artículo de su sitio oficial cómo terminó su migración a la nube~\cite{netflix2016}. La fuente es de 2016, así que sus cifras describen a la empresa en ese momento. A inicios de enero de 2016, después de siete años de trabajo, Netflix completó la migración y apagó los últimos componentes del centro de datos que todavía usaba su servicio de \textit{streaming}. La nube elegida fue Amazon Web Services (AWS). En lo arquitectónico, pasó de una aplicación monolítica a cientos de microservicios y desnormalizó su modelo de datos con bases de datos NoSQL.
 
 \section{Por qué eligió microservicios y qué tenía antes}
 % La arquitectura que tenía antes y el motivo del cambio.
+Antes de migrar, Netflix operaba una aplicación monolítica en su propio centro de datos~\cite{netflix2016}. En agosto de 2008, la corrupción grave de una base de datos le impidió enviar DVD durante tres días. Así comprendió que debía abandonar los puntos únicos de falla escalados verticalmente, como sus bases relacionales, y pasar a sistemas distribuidos, confiables y escalables horizontalmente en la nube. Eligió AWS por ofrecer la mayor escala y variedad de servicios. Descartó el \textit{lift and shift} (mover los sistemas sin cambios), que trasladaría también los problemas del centro de datos, y reconstruyó casi toda su tecnología con un enfoque \textit{cloud-native} que incluye los microservicios. La fuente no los liga a 2008, pero interpreto que también responden a esa lección: reparten el sistema en partes que pueden fallar por separado.
 
 \section{Beneficios obtenidos}
 % Con datos medibles cuando la fuente los da.
+Según la empresa~\cite{netflix2016}, en 2016 tenía ocho veces más miembros de \textit{streaming} que en 2008. La elasticidad de la nube le permite sumar miles de servidores virtuales y petabytes de almacenamiento en minutos, lo que hizo posible su expansión; el 6 de enero de 2016 llegó a más de 130 países nuevos. Su disponibilidad subió de forma constante hasta acercarse a la meta de \enquote{cuatro nueves} (99.99\%). El costo no fue el motivo principal, pero el costo por inicio de \textit{streaming} quedó en una fracción del que tenía en su centro de datos. Conviene matizar: son cifras de la propia empresa, que atribuye el crecimiento a la elasticidad de la nube, no específicamente a los microservicios.
 
 \section{Desafíos y cómo los resolvió}
 % Cada desafío con la solución que aplicó Netflix.
+La migración tomó siete años de decisiones difíciles, sistemas nuevos y habilidades por aprender~\cite{netflix2016}. Los problemas iniciales en la nube los enfrentó con redundancia y degradación controlada en la arquitectura y con simulacros regulares en producción mediante Simian Army. En lo organizativo, pasó de aprobaciones de presupuesto, lanzamientos centralizados y semanas de espera por \textit{hardware} a entrega continua, autoservicio y equipos que deciden por su cuenta en un entorno DevOps de bajo acoplamiento. Una revisión de 85 estudios advierte que adoptar microservicios no es trivial e identifica nueve categorías de desafíos~\cite{soylemez2022}; un mapeo de 43 estudios propone un proceso de seis macroactividades para migrar sistemas heredados~\cite{favero2025}.
 
 \section{Aplicación a nuestro PFC}
 % Qué tomaría de este caso para el PFC del equipo y qué no, y por qué.
+SREI parte de un punto parecido al de Netflix antes de migrar, pero en pequeño: Angular, un solo backend Spring Boot y una base PostgreSQL. Como el PFC exige un sistema distribuido, la pregunta no es si usar microservicios, sino cuáles. Tomaría el aislamiento de fallas: separaría en un microservicio propio el generador de imágenes, que depende de un servicio externo de IA, para que si este falla solo se pierda esa función y las propuestas, aprobaciones e inscripciones sigan operando, como en la degradación controlada de Netflix. No copiaría su escala: cientos de servicios, un modelo NoSQL desnormalizado o simulacros en producción sumarían costo y complejidad operativa que un equipo pequeño no podría sostener. Como los desafíos deben evaluarse según los requisitos del proyecto~\cite{soylemez2022}, propondría pocos servicios, cada uno con una razón concreta.
 
 % ---------------------------------------------------------------------
 % REFERENCIAS
@@ -90,17 +99,48 @@
 % ---------------------------------------------------------------------
 % ANEXO: EVIDENCIAS DE AUTORÍA
 % ---------------------------------------------------------------------
+% El anexo empieza en página nueva para que las dos capturas salgan
+% juntas en la A.1, antes de la A.2.
+\clearpage
 \section*{Anexo A. Evidencias de autoría}
 
 \subsection*{A.1. Captura de la fuente principal}
 % Captura del blog oficial de Netflix con mis subrayados o anotaciones.
 % Cuando la imagen esté en capturas/, se agrega aquí con \includegraphics.
+\begin{figure}[!ht]
+  \centering
+  \includegraphics[width=0.9\textwidth,height=0.4\textheight,keepaspectratio]{anexo-a1-netflix-2016-1}
+  \caption{Primera parte del artículo de Netflix sobre el cierre de su migración a la nube~\cite{netflix2016}, con mis subrayados sobre el incidente de 2008, los puntos únicos de falla, el fin de la migración en enero de 2016, el crecimiento de miembros, la elasticidad y la expansión a más de 130 países. Tomada el 29 de noviembre de 2026.}
+\end{figure}
+\begin{figure}[!ht]
+  \centering
+  \includegraphics[width=0.9\textwidth,height=0.4\textheight,keepaspectratio]{anexo-a1-netflix-2016-2}
+  \caption{Segunda parte del mismo artículo, con mis subrayados sobre la disponibilidad cercana a los \enquote{cuatro nueves}, los simulacros con Simian Army, el paso de una aplicación monolítica a cientos de microservicios con bases NoSQL y la transformación en empresa \textit{cloud-native}. Tomada el 29 de noviembre de 2026.}
+\end{figure}
 
 \subsection*{A.2. Ejemplo de un sistema que uso}
 % Un sistema que uso o conozco de primera mano y en el que reconozco
 % el mismo estilo (microservicios).
+% --- NOTAS · ESTO ES TUYO, de primera mano ---------------------------
+% - ¿Qué app o servicio usas de verdad que tenga partes separadas?
+% - ¿Alguna vez falló una parte sin que se cayera el resto?
+%   (eso se liga con la degradación controlada)
+% - Liga el ejemplo a un concepto del análisis: el docente premia
+%   los ejemplos de primera mano ligados a un concepto.
+% ---------------------------------------------------------------------
+% (escribe aquí)
 
 \subsection*{A.3. Declaración de uso de inteligencia artificial}
 % Para qué usé la IA y cómo verifiqué el texto y las referencias.
+
+\subsection*{A.4. Verificación de las referencias}
+% Antes de dejar este texto: abre tú los dos enlaces y compara cada DOI
+% con el que tienes en referencias.bib. Si alguno no coincide, corrígelo.
+Abrí los DOI de las dos referencias académicas y comprobé que cada uno lleva al artículo citado, con el mismo título, autores y revista que figuran en la lista de referencias:
+\begin{itemize}
+  \item \cite{soylemez2022}: \url{https://doi.org/10.3390/app12115507}
+  \item \cite{favero2025}: \url{https://doi.org/10.3390/asi8040086}
+\end{itemize}
+La fuente principal~\cite{netflix2016} es una página web y no tiene DOI; su dirección se ve en las capturas de A.1.
 
 \end{document}
