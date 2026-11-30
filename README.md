@@ -17,7 +17,7 @@ Investigación individual FORM-IC-01 de la Unidad 2. Analizo en una página el c
 | Carpeta o archivo | Contenido |
 |---|---|
 | `documento/` | Análisis en LaTeX (`FORM-IC-01_Apunte_Washington.tex`), referencias (`referencias.bib`), estilo IEEE (`ieee.bbx`, `ieee.cbx`) y PDF compilado (`FORM-IC-01_Apunte_Washington.pdf`) |
-| `capturas/` | Captura de la fuente principal del caso con mis anotaciones |
+| `capturas/` | Capturas de la fuente principal del caso con mis anotaciones |
 
 ## Cómo compilar
 
